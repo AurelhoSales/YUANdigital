@@ -1,0 +1,115 @@
+<!-- planos.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YUAN digital</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .titulo-yuan {
+      font-size: 4rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #FFD700, #FF8C00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .titulo-digital {
+      font-size: 2rem;
+      color: #f0f0f0;
+      margin-top: -1rem;
+      margin-bottom: 3rem;
+    }
+
+    .planos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .plano {
+      background-color: #2c2c2c;
+      border: 1px solid #444;
+      padding: 1.5rem;
+      border-radius: 8px;
+      width: 250px;
+    }
+
+    .plano h2 {
+      margin-bottom: 1rem;
+    }
+
+    .plano p {
+      margin-bottom: 1rem;
+      color: #ccc;
+    }
+
+    .plano button {
+      background-color: #FF8C00;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .logout {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #444;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="logout" onclick="sair()">Sair</div>
+
+  <div class="titulo-yuan">YUAN</div>
+  <div class="titulo-digital">digital</div>
+
+  <div class="planos">
+    <div class="plano">
+      <h2>Plano Básico</h2>
+      <p>Ideal para pequenas empresas</p>
+      <p>R$ 49,90/mês</p>
+      <button>Assinar</button>
+    </div>
+    <div class="plano">
+      <h2>Plano Profissional</h2>
+      <p>Mais recursos e performance</p>
+      <p>R$ 99,90/mês</p>
+      <button>Assinar</button>
+    </div>
+    <div class="plano">
+      <h2>Plano Premium</h2>
+      <p>Para empresas em crescimento</p>
+      <p>R$ 199,90/mês</p>
+      <button>Assinar</button>
+    </div>
+  </div>
+
+  <script>
+    // Verifica se o usuário está logado
+    if (!localStorage.getItem('usuarioLogado')) {
+      window.location.href = 'index.html';
+    }
+
+    function sair() {
+      localStorage.removeItem('usuarioLogado');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
